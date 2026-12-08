@@ -120,6 +120,9 @@ def produtos(request):
 def contato(request):
     return render(request, 'contato.html')
 
+def equipe_desenvolvimento(request):
+    return render(request, 'desenvolvimento.html')
+
 def fotos_evento(request, evento_id):
 
     evento = get_object_or_404(Evento, id=evento_id)

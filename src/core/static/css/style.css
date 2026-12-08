@@ -216,6 +216,16 @@ footer {
     font-family: 'Montserrat', sans-serif;
 }
 
+.copyright a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.copyright a:hover {
+    opacity: 0.78;
+}
+
 /* ================= RESPONSIVO ================= */
 
 @media (max-width: 1400px) {

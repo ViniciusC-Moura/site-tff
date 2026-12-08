@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block style %}
+<link rel="stylesheet" href="{% static 'css/desenvolvimento.css' %}">
+{% endblock %}
+{% block content %}
+<main class="dev-page">
+    <section class="dev-banner">
+        <h1>Equipe de desenvolvimento</h1>
+        <p>Conheça quem está por trás do site da TFF.</p>
+    </section>
+    <section class="dev-team" aria-label="Desenvolvedores">
+        <article class="dev-card">
+            <img class="dev-avatar" src="{% static 'imagens/foto_heitor.jpeg' %}" alt="Foto de Heitor Brasil">
+            <h2>Heitor Brasil</h2>
+            <p>Desenvolvedor web</p>
+        </article>
+        <article class="dev-card">
+            <div class="dev-avatar" aria-label="Espaço para foto"></div>
+            <h2>Vinícius Cavalcanti</h2>
+            <p>Desenvolvedor web</p>
+        </article>
+        <article class="dev-card">
+            <div class="dev-avatar" aria-label="Espaço para foto"></div>
+            <h2>Gustavo Mesquita</h2>
+            <p>Desenvolvedor web</p>
+        </article>
+    </section>
+</main>
+{% endblock %}

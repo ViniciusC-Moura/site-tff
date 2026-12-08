@@ -1,0 +1,153 @@
+:root{
+    --verde_header_footer: #2e6f28;
+    --roxo_carrossel: #760a8c;
+    --roxo_titulo_card: #ed96ff;
+    --roxo_card: #5a006c;
+    --verde_titulo_claro: #89ee90;
+    --verde_titulo: #168600;
+    --verde_card: #136902;
+    --verde_escuro: #09231b;
+    --verde_card_escuro: #065f46;
+    --fundo: #f5f5f5;
+}
+
+.dev-page {
+    font-family: 'Montserrat', sans-serif;
+    background: #f7f7f5;
+    color: #17291d;
+    min-height: 480px
+}
+
+.dev-banner {
+    min-height: 200px;
+    padding: 50px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--verde_card_escuro);
+    color: #fff
+}
+
+.dev-banner h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.15
+}
+
+.dev-banner p {
+    margin-top: 14px;
+    font-size: 16px;
+    color: #e7f5e9
+}
+
+.dev-team {
+    width: min(1000px, 88%);
+    margin: 0 auto;
+    padding: 54px 0 36px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px
+}
+
+.dev-card {
+    min-height: 0;
+    padding: 24px 20px 28px;
+    box-sizing: border-box;
+    text-align: center;
+    background: #fff;
+    border-top: 5px solid var(--verde_card_escuro);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(9, 35, 27, .09);
+    transition: transform .2s ease, box-shadow .2s ease
+}
+
+.dev-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(9, 35, 27, .14)
+}
+
+.dev-avatar {
+    width: min(200px, 100%);
+    aspect-ratio: 1;
+    height: auto;
+    box-sizing: border-box;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #e7f4e9, #d6ebda);
+    color: var(--verde_card_escuro);
+    border: 2px dashed #8ab995;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .04em
+}
+
+.dev-avatar::before {
+    content: "Foto";
+}
+
+.dev-avatar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover
+}
+
+img.dev-avatar {
+    width: min(200px, 100%);
+    aspect-ratio: 1;
+    height: auto;
+    box-sizing: border-box;
+    display: block;
+    object-fit: cover;
+    object-position: center 28%;
+    border: 3px solid var(--verde_card_escuro);
+    border-radius: 12px
+}
+
+.dev-card h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3
+}
+
+.dev-card p {
+    margin-top: 7px;
+    color: #707970;
+    font-size: 14px
+}
+
+@media(max-width:700px) {
+    .dev-banner {
+        min-height: 195px
+    }
+
+    .dev-banner p {
+        font-size: 14px
+    }
+
+    .dev-team {
+        width: min(360px, 88%);
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 38px 0 20px
+    }
+
+    .dev-card {
+        padding: 22px 18px 24px
+    }
+
+    .dev-avatar {
+        width: min(220px, 100%)
+    }
+
+    img.dev-avatar {
+        width: min(220px, 100%)
+    }
+}

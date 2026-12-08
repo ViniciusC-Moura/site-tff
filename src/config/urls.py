@@ -34,6 +34,7 @@ urlpatterns = [
     path('contato', views.contato, name="contato"),
     path('eventos/<int:evento_id>/fotos/', views.fotos_evento, name="fotos_evento"),
     path('produtos', views.produtos, name="produtos"),
+    path('desenvolvimento', views.equipe_desenvolvimento, name="equipe_desenvolvimento"),
 ]
 
 if settings.DEBUG:
