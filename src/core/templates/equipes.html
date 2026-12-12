@@ -11,7 +11,9 @@
         <div class="linha_cards_equipes">
             {% for esporte in esportes %}
             <div class="card_equipe">
-                <img class="icone_equipe" src="{% static 'imagens/icone_bola_basquete.png' %}" alt="icone de bola de basquete">
+                <div class="icone_equipe">
+                    {{ esporte.icone_svg|safe }}
+                </div>
                 <a class="nome_equipe" href="{% url 'equipe' esporte.slug %}">{{ esporte.nome|upper }}</a>
             </div>
             {% endfor %}

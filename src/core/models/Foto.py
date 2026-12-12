@@ -11,7 +11,6 @@ class Foto(models.Model):
             ('fnde', 'FNDE'),
             ('intercampi', 'Intercampi'),
             ('jifs', 'JIFs'),
-            ('jerns', 'JERNS'),
         ]
 
     FASE_COMPETICAO_CHOICES = [

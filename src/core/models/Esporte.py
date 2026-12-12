@@ -8,5 +8,6 @@ class Esporte(models.Model):
     imagem1 = models.ImageField(upload_to="fotos/")
     imagem2 = models.ImageField(upload_to="fotos/")
     imagem3 = models.ImageField(upload_to="fotos/")
+    icone_svg = models.TextField()
     def __str__(self):
         return f"Esporte - {self.nome}"
