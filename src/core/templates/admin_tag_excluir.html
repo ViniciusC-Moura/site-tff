@@ -1,0 +1,23 @@
+{% extends 'admin_base.html' %}
+{% block title %}Excluir tag{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_tags' %}">← Voltar às tags</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Tags</span>
+        <h1>Excluir tag</h1>
+        {% if evento_vinculado %}
+            <p class="admin-aviso">Esta tag está vinculada ao evento <strong>{{ evento_vinculado.titulo }}</strong>. Para preservar o evento, altere a tag dele antes de excluir esta.</p>
+        {% else %}
+            <p>Tem certeza de que deseja excluir a tag <strong>{{ tag.nome }}</strong>?</p>
+            <p class="admin-aviso">Ela será removida das notícias e fotos vinculadas.</p>
+            <form method="post" class="admin-confirmacao">
+                {% csrf_token %}
+                <button type="submit" class="admin-botao admin-botao-excluir">Excluir tag</button>
+                <a href="{% url 'admin_tags' %}">Cancelar</a>
+            </form>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

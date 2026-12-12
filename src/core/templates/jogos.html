@@ -99,9 +99,10 @@
         <section class="galeria-section">
             <div class="titulo-ancora-galeria">
                 <h2>GALERIA</h2>   
-                <a class="seta" href="#">Todas as fotos <img src="{% static 'imagens/seta_todos.png' %}" alt="Seta"></a>
             </div>
 
+            {% if filtros_ativos %}
+            {% if fotos %}
             <div class="carousel-wrapper-galeria">
                 <button class="carousel-nav-galeria prev" id="prevBtnGaleria" aria-label="Anterior">
                     &#10094;
@@ -122,10 +123,6 @@
 
                             <p class="card-category">{{ foto.esporte.nome|default:foto.esporte }}</p>
                         </article>
-                    {% empty %}
-                        <div class="galeria-vazia">
-                            <p class="aviso-galeria">Nenhuma foto encontrada com esses filtros.</p>
-                        </div>
                     {% endfor %}
 
                     </div>
@@ -136,8 +133,12 @@
                 </button>
             </div>
 
-            {% if fotos %}
             <div class="carousel-pagination-galeria" id="carouselPaginationGaleria"></div>
+            {% else %}
+            <p class="aviso-galeria">Nenhuma foto encontrada com esses filtros.</p>
+            {% endif %}
+            {% else %}
+            <p class="aviso-galeria">As fotos só serão exibidas após aplicar os filtros.</p>
             {% endif %}
         </section>
 

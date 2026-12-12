@@ -1,0 +1,26 @@
+{% extends 'admin_base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_seletivas' %}">← Voltar às seletivas</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Seletivas</span>
+        <h1>{{ titulo }}</h1>
+        {% if not form.fields.esporte.queryset.exists %}
+            <p class="admin-aviso">Cadastre um esporte sem seletiva antes de adicionar outra.</p>
+        {% endif %}
+        <form method="post" class="admin-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="admin-erro" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<p class="admin-ajuda">{{ field.help_text }}</p>{% endif %}
+                {% if field.errors %}<div class="admin-erro" role="alert">{{ field.errors }}</div>{% endif %}
+            {% endfor %}
+            <button type="submit" class="admin-botao">Salvar</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

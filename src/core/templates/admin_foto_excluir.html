@@ -1,0 +1,18 @@
+{% extends 'admin_base.html' %}
+{% block title %}Excluir foto{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_fotos' %}">← Voltar às fotos</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Fotos</span>
+        <h1>Excluir foto</h1>
+        <p>Tem certeza de que deseja excluir a foto nº {{ foto.pk }}{% if foto.evento %} do evento <strong>{{ foto.evento.titulo }}</strong>{% endif %}?</p>
+        <form method="post" class="admin-confirmacao">
+            {% csrf_token %}
+            <button type="submit" class="admin-botao admin-botao-excluir">Excluir foto</button>
+            <a href="{% url 'admin_fotos' %}">Cancelar</a>
+        </form>
+    </section>
+</main>
+{% endblock %}

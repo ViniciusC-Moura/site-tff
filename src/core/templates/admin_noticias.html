@@ -1,0 +1,40 @@
+{% extends 'admin_base.html' %}
+{% block title %}Notícias{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-painel">
+    <a class="admin-voltar" href="{% url 'admin_home' %}">← Voltar ao início</a>
+    <div class="admin-painel-topo">
+        <div>
+            <span class="admin-etiqueta">TFF • Área administrativa</span>
+            <h1>Notícias</h1>
+            <p>Publique e atualize as notícias exibidas no site.</p>
+        </div>
+        <a class="admin-botao admin-acao" href="{% url 'admin_noticia_nova' %}">Adicionar notícia</a>
+    </div>
+
+    <div class="admin-registros">
+        {% for noticia in noticias %}
+            <article class="admin-registro">
+                {% if noticia.imagem %}
+                    <img class="admin-noticia-imagem" src="{{ noticia.imagem.url }}" alt="Imagem da notícia {{ noticia.titulo }}">
+                {% endif %}
+                <div class="admin-registro-dados">
+                    <h2>{{ noticia.titulo }}</h2>
+                    <p>{{ noticia.data|date:'d/m/Y H:i' }}</p>
+                    <p>{{ noticia.descricao|truncatechars:120 }}</p>
+                    {% if noticia.tags.all %}
+                        <p class="admin-registro-destaque">{% for tag in noticia.tags.all %}{{ tag.nome }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                    {% endif %}
+                </div>
+                <div class="admin-gestor-acoes">
+                    <a href="{% url 'admin_noticia_editar' noticia.pk %}">Editar</a>
+                    <a class="admin-excluir-link" href="{% url 'admin_noticia_excluir' noticia.pk %}">Excluir</a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="admin-vazio">Nenhuma notícia cadastrada.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

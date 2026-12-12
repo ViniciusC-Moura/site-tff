@@ -23,7 +23,6 @@ class Migration(migrations.Migration):
                 ('imagem1', models.ImageField(upload_to='fotos/')),
                 ('imagem2', models.ImageField(upload_to='fotos/')),
                 ('imagem3', models.ImageField(upload_to='fotos/')),
-                ('icone_svg', models.TextField()),
             ],
         ),
         migrations.CreateModel(

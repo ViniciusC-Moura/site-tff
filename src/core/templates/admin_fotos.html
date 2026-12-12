@@ -1,0 +1,36 @@
+{% extends 'admin_base.html' %}
+{% block title %}Fotos{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-painel">
+    <a class="admin-voltar" href="{% url 'admin_home' %}">← Voltar ao início</a>
+    <div class="admin-painel-topo">
+        <div>
+            <span class="admin-etiqueta">TFF • Área administrativa</span>
+            <h1>Fotos</h1>
+            <p>Organize as fotos das galerias de eventos e jogos.</p>
+        </div>
+        <a class="admin-botao admin-acao" href="{% url 'admin_foto_nova' %}">Adicionar foto</a>
+    </div>
+
+    <div class="admin-registros">
+        {% for foto in fotos %}
+            <article class="admin-registro">
+                <img class="admin-noticia-imagem" src="{{ foto.imagem.url }}" alt="Foto nº {{ foto.pk }}">
+                <div class="admin-registro-dados">
+                    <h2>Foto nº {{ foto.pk }}</h2>
+                    {% if foto.evento %}<p>Evento: {{ foto.evento.titulo }}</p>{% endif %}
+                    {% if foto.esporte %}<p>Esporte: {{ foto.esporte.nome }}</p>{% endif %}
+                    {% if foto.competicao %}<p>{{ foto.get_competicao_display }}{% if foto.edicao %} • {{ foto.edicao }}{% endif %}{% if foto.fase_competicao %} • {{ foto.get_fase_competicao_display }}{% endif %}</p>{% endif %}
+                </div>
+                <div class="admin-gestor-acoes">
+                    <a href="{% url 'admin_foto_editar' foto.pk %}">Editar</a>
+                    <a class="admin-excluir-link" href="{% url 'admin_foto_excluir' foto.pk %}">Excluir</a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="admin-vazio">Nenhuma foto cadastrada.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

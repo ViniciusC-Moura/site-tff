@@ -1,0 +1,25 @@
+{% extends 'admin_base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_produtos' %}">← Voltar aos produtos</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Produtos</span>
+        <h1>{{ titulo }}</h1>
+        <form method="post" enctype="multipart/form-data" class="admin-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="admin-erro" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if produto and field.name == 'imagem' and produto.imagem %}
+                    <p class="admin-foto-atual">Imagem atual: <a href="{{ produto.imagem.url }}" target="_blank" rel="noopener">ver imagem</a>. Deixe vazio para mantê-la.</p>
+                {% endif %}
+                {% if field.errors %}<div class="admin-erro" role="alert">{{ field.errors }}</div>{% endif %}
+            {% endfor %}
+            <button type="submit" class="admin-botao">Salvar</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

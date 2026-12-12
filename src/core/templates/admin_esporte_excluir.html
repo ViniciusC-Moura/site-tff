@@ -1,0 +1,19 @@
+{% extends 'admin_base.html' %}
+{% block title %}Excluir esporte{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_esportes' %}">← Voltar aos esportes</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Esportes</span>
+        <h1>Excluir esporte</h1>
+        <p>Tem certeza de que deseja excluir <strong>{{ esporte.nome }}</strong>?</p>
+        <p class="admin-aviso">A exclusão também remove as seletivas, fotos e figurinhas vinculadas a este esporte.</p>
+        <form method="post" class="admin-confirmacao">
+            {% csrf_token %}
+            <button type="submit" class="admin-botao admin-botao-excluir">Excluir esporte</button>
+            <a href="{% url 'admin_esportes' %}">Cancelar</a>
+        </form>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'admin_base.html' %}
+{% block title %}Tags{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-painel">
+    <a class="admin-voltar" href="{% url 'admin_home' %}">← Voltar ao início</a>
+    <div class="admin-painel-topo">
+        <div>
+            <span class="admin-etiqueta">TFF • Área administrativa</span>
+            <h1>Tags</h1>
+            <p>Organize as tags usadas nas notícias e fotos.</p>
+        </div>
+        <a class="admin-botao admin-acao" href="{% url 'admin_tag_nova' %}">Adicionar tag</a>
+    </div>
+
+    <div class="admin-registros">
+        {% for tag in tags %}
+            <article class="admin-registro">
+                <div class="admin-registro-dados">
+                    <h2>{{ tag.nome }}</h2>
+                    <p>{{ tag.noticias.count }} notícia(s) • {{ tag.fotos.count }} foto(s)</p>
+                </div>
+                <div class="admin-gestor-acoes">
+                    <a href="{% url 'admin_tag_editar' tag.pk %}">Editar</a>
+                    <a class="admin-excluir-link" href="{% url 'admin_tag_excluir' tag.pk %}">Excluir</a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="admin-vazio">Nenhuma tag cadastrada.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

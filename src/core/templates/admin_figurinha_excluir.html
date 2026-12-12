@@ -1,0 +1,18 @@
+{% extends 'admin_base.html' %}
+{% block title %}Excluir figurinha{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_figurinhas' %}">← Voltar às figurinhas</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Figurinhas</span>
+        <h1>Excluir figurinha</h1>
+        <p>Tem certeza de que deseja excluir a figurinha nº {{ figurinha.pk }} de <strong>{{ figurinha.esporte.nome }}</strong>?</p>
+        <form method="post" class="admin-confirmacao">
+            {% csrf_token %}
+            <button type="submit" class="admin-botao admin-botao-excluir">Excluir figurinha</button>
+            <a href="{% url 'admin_figurinhas' %}">Cancelar</a>
+        </form>
+    </section>
+</main>
+{% endblock %}

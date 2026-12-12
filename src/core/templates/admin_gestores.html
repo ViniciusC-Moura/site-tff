@@ -1,0 +1,34 @@
+{% extends 'admin_base.html' %}
+{% block title %}Pessoas da gestão{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-painel">
+    <a class="admin-voltar" href="{% url 'admin_home' %}">← Voltar ao início</a>
+    <div class="admin-painel-topo">
+        <div>
+            <span class="admin-etiqueta">TFF • Área administrativa</span>
+            <h1>Pessoas da gestão</h1>
+            <p>Adicione, edite ou exclua as pessoas exibidas na página de gestão.</p>
+        </div>
+        <a class="admin-botao admin-acao" href="{% url 'admin_gestor_novo' %}">Adicionar pessoa</a>
+    </div>
+
+    <div class="admin-gestores">
+        {% for gestor in gestores %}
+            <article class="admin-gestor">
+                <img src="{{ gestor.foto.url }}" alt="Foto de {{ gestor.nome }}">
+                <div class="admin-gestor-dados">
+                    <h2>{{ gestor.nome }}</h2>
+                    <p>{{ gestor.funcao }}</p>
+                </div>
+                <div class="admin-gestor-acoes">
+                    <a href="{% url 'admin_gestor_editar' gestor.pk %}">Editar</a>
+                    <a class="admin-excluir-link" href="{% url 'admin_gestor_excluir' gestor.pk %}">Excluir</a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="admin-vazio">Nenhuma pessoa cadastrada na gestão.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

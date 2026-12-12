@@ -1,0 +1,20 @@
+{% extends 'admin_base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_tags' %}">← Voltar às tags</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Tags</span>
+        <h1>{{ titulo }}</h1>
+        <form method="post" class="admin-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="admin-erro" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+            <label for="{{ form.nome.id_for_label }}">{{ form.nome.label }}</label>
+            {{ form.nome }}
+            {% if form.nome.errors %}<div class="admin-erro" role="alert">{{ form.nome.errors }}</div>{% endif %}
+            <button type="submit" class="admin-botao">Salvar</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

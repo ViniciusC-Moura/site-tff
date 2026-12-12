@@ -1,0 +1,30 @@
+{% extends 'admin_base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_esportes' %}">← Voltar aos esportes</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Esportes</span>
+        <h1>{{ titulo }}</h1>
+        <form method="post" enctype="multipart/form-data" class="admin-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="admin-erro" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<p class="admin-ajuda">{{ field.help_text }}</p>{% endif %}
+                {% if esporte and field.name == 'imagem1' %}
+                    <p class="admin-foto-atual">Foto atual: <a href="{{ esporte.imagem1.url }}" target="_blank" rel="noopener">ver imagem</a>. Deixe vazio para mantê-la.</p>
+                {% elif esporte and field.name == 'imagem2' %}
+                    <p class="admin-foto-atual">Foto atual: <a href="{{ esporte.imagem2.url }}" target="_blank" rel="noopener">ver imagem</a>. Deixe vazio para mantê-la.</p>
+                {% elif esporte and field.name == 'imagem3' %}
+                    <p class="admin-foto-atual">Foto atual: <a href="{{ esporte.imagem3.url }}" target="_blank" rel="noopener">ver imagem</a>. Deixe vazio para mantê-la.</p>
+                {% endif %}
+                {% if field.errors %}<div class="admin-erro" role="alert">{{ field.errors }}</div>{% endif %}
+            {% endfor %}
+            <button type="submit" class="admin-botao">Salvar</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

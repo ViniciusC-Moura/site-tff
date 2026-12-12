@@ -1,0 +1,34 @@
+{% extends 'admin_base.html' %}
+{% block title %}Seletivas{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-painel">
+    <a class="admin-voltar" href="{% url 'admin_home' %}">← Voltar ao início</a>
+    <div class="admin-painel-topo">
+        <div>
+            <span class="admin-etiqueta">TFF • Área administrativa</span>
+            <h1>Seletivas</h1>
+            <p>Cadastre e atualize as seletivas exibidas nas páginas dos esportes.</p>
+        </div>
+        <a class="admin-botao admin-acao" href="{% url 'admin_seletiva_nova' %}">Adicionar seletiva</a>
+    </div>
+
+    <div class="admin-registros">
+        {% for seletiva in seletivas %}
+            <article class="admin-registro">
+                <div class="admin-registro-dados">
+                    <h2>{{ seletiva.esporte.nome }}</h2>
+                    <p>{{ seletiva.data|date:'d/m/Y' }} • {{ seletiva.hora }}</p>
+                    <p>{{ seletiva.local }}</p>
+                </div>
+                <div class="admin-gestor-acoes">
+                    <a href="{% url 'admin_seletiva_editar' seletiva.pk %}">Editar</a>
+                    <a class="admin-excluir-link" href="{% url 'admin_seletiva_excluir' seletiva.pk %}">Excluir</a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="admin-vazio">Nenhuma seletiva cadastrada.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

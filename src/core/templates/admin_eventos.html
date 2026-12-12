@@ -1,0 +1,38 @@
+{% extends 'admin_base.html' %}
+{% block title %}Eventos{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-painel">
+    <a class="admin-voltar" href="{% url 'admin_home' %}">← Voltar ao início</a>
+    <div class="admin-painel-topo">
+        <div>
+            <span class="admin-etiqueta">TFF • Área administrativa</span>
+            <h1>Eventos</h1>
+            <p>Cadastre e atualize os eventos exibidos no site.</p>
+        </div>
+        <a class="admin-botao admin-acao" href="{% url 'admin_evento_novo' %}">Adicionar evento</a>
+    </div>
+
+    <div class="admin-registros">
+        {% for evento in eventos %}
+            <article class="admin-registro">
+                {% if evento.imagem %}
+                    <img class="admin-noticia-imagem" src="{{ evento.imagem.url }}" alt="Imagem do evento {{ evento.titulo }}">
+                {% endif %}
+                <div class="admin-registro-dados">
+                    <h2>{{ evento.titulo }}</h2>
+                    <p>{{ evento.data_hora|date:'d/m/Y H:i' }} • {{ evento.local }}</p>
+                    <p>{{ evento.descricao|truncatechars:120 }}</p>
+                    <p class="admin-registro-destaque">{{ evento.tag.nome }}</p>
+                </div>
+                <div class="admin-gestor-acoes">
+                    <a href="{% url 'admin_evento_editar' evento.pk %}">Editar</a>
+                    <a class="admin-excluir-link" href="{% url 'admin_evento_excluir' evento.pk %}">Excluir</a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="admin-vazio">Nenhum evento cadastrado.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

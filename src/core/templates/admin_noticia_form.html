@@ -1,0 +1,63 @@
+{% extends 'admin_base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_noticias' %}">← Voltar às notícias</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Notícias</span>
+        <h1>{{ titulo }}</h1>
+        <form method="post" enctype="multipart/form-data" class="admin-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="admin-erro" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}
+                {% if field.name == 'tags' %}
+                    <div class="admin-tags-cabecalho">
+                        <span class="admin-campo-label">{{ field.label }}</span>
+                        <a href="{% url 'admin_tag_nova' %}" target="_blank" rel="noopener" id="admin-adicionar-tag">+ Adicionar tag</a>
+                    </div>
+                    <button type="button" class="admin-tag-abrir" id="admin-abrir-tags" aria-haspopup="dialog" aria-controls="admin-tag-escolha-dialog">
+                        Selecionar tags <span id="admin-tag-contador"></span>
+                    </button>
+                    <dialog class="admin-dialog admin-tag-escolha-dialog" id="admin-tag-escolha-dialog" aria-labelledby="admin-tag-escolha-titulo">
+                        <div class="admin-tag-escolha-topo">
+                            <h2 id="admin-tag-escolha-titulo">Selecionar tags</h2>
+                            <button type="button" class="admin-tag-fechar" id="admin-fechar-tags" aria-label="Fechar seleção de tags">×</button>
+                        </div>
+                        <div class="admin-tag-seletor" id="admin-tags-lista">
+                            {{ field }}
+                            {% if not tem_tags %}<p id="admin-sem-tags">Nenhuma tag cadastrada.</p>{% endif %}
+                        </div>
+                        <div class="admin-tag-escolha-acoes">
+                            <button type="button" class="admin-botao" id="admin-concluir-tags">Concluir</button>
+                        </div>
+                    </dialog>
+                {% else %}
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                {% endif %}
+                {% if field.help_text %}<p class="admin-ajuda">{{ field.help_text }}</p>{% endif %}
+                {% if field.errors %}<div class="admin-erro" role="alert">{{ field.errors }}</div>{% endif %}
+            {% endfor %}
+            <button type="submit" class="admin-botao">Salvar</button>
+        </form>
+    </section>
+</main>
+
+<dialog class="admin-dialog" id="admin-tag-dialog" aria-labelledby="admin-tag-dialog-titulo">
+    <h2 id="admin-tag-dialog-titulo">Adicionar tag</h2>
+    <p>A nova tag ficará selecionada nesta notícia.</p>
+    <form method="post" action="{% url 'admin_tag_criar_inline' %}" id="admin-tag-form">
+        {% csrf_token %}
+        <label for="admin-nome-tag">Nome da tag</label>
+        <input type="text" name="nome" id="admin-nome-tag" maxlength="100" required>
+        <p class="admin-erro" id="admin-tag-erro" role="alert" hidden></p>
+        <div class="admin-dialog-acoes">
+            <button type="submit" class="admin-botao">Adicionar</button>
+            <button type="button" class="admin-dialog-cancelar" id="admin-tag-cancelar">Cancelar</button>
+        </div>
+    </form>
+</dialog>
+{% load static %}
+<script src="{% static 'js/admin_noticia_tags.js' %}" defer></script>
+{% endblock %}

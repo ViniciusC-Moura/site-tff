@@ -1,0 +1,31 @@
+{% extends 'admin_base.html' %}
+{% block title %}Início administrativo{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-painel">
+    <div class="admin-painel-topo">
+        <div>
+            <span class="admin-etiqueta">TFF • Área administrativa</span>
+            <h1>Bem-vindo, {{ request.user.get_username }}</h1>
+            <p>Escolha o conteúdo que deseja gerenciar.</p>
+        </div>
+        <form method="post" action="{% url 'admin_logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="admin-sair">Sair</button>
+        </form>
+    </div>
+
+    <nav class="admin-links" aria-label="Cadastros administrativos">
+        <a href="{% url 'admin_gestores' %}">Gestão</a>
+        <a href="{% url 'admin_esportes' %}">Esportes</a>
+        <a href="{% url 'admin_seletivas' %}">Seletivas</a>
+        <a href="{% url 'admin_jogos' %}">Jogos</a>
+        <a href="{% url 'admin_figurinhas' %}">Figurinhas</a>
+        <a href="{% url 'admin_noticias' %}">Notícias</a>
+        <a href="{% url 'admin_eventos' %}">Eventos</a>
+        <a href="{% url 'admin_produtos' %}">Produtos</a>
+        <a href="{% url 'admin_fotos' %}">Fotos</a>
+        <a href="{% url 'admin_tags' %}">Tags</a>
+    </nav>
+</main>
+{% endblock %}

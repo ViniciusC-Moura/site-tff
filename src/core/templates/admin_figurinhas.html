@@ -1,0 +1,34 @@
+{% extends 'admin_base.html' %}
+{% block title %}Figurinhas{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-painel">
+    <a class="admin-voltar" href="{% url 'admin_home' %}">← Voltar ao início</a>
+    <div class="admin-painel-topo">
+        <div>
+            <span class="admin-etiqueta">TFF • Área administrativa</span>
+            <h1>Figurinhas</h1>
+            <p>Adicione imagens aos álbuns das equipes.</p>
+        </div>
+        <a class="admin-botao admin-acao" href="{% url 'admin_figurinha_nova' %}">Adicionar figurinha</a>
+    </div>
+
+    <div class="admin-registros">
+        {% for figurinha in figurinhas %}
+            <article class="admin-registro">
+                <img class="admin-figurinha-imagem" src="{{ figurinha.imagem.url }}" alt="Figurinha {{ figurinha.pk }} de {{ figurinha.esporte.nome }}">
+                <div class="admin-registro-dados">
+                    <h2>{{ figurinha.esporte.nome }}</h2>
+                    <p>Figurinha nº {{ figurinha.pk }}</p>
+                </div>
+                <div class="admin-gestor-acoes">
+                    <a href="{% url 'admin_figurinha_editar' figurinha.pk %}">Editar</a>
+                    <a class="admin-excluir-link" href="{% url 'admin_figurinha_excluir' figurinha.pk %}">Excluir</a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="admin-vazio">Nenhuma figurinha cadastrada.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

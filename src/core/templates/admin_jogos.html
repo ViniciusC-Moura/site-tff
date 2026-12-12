@@ -1,0 +1,41 @@
+{% extends 'admin_base.html' %}
+{% block title %}Jogos{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-painel">
+    <a class="admin-voltar" href="{% url 'admin_home' %}">← Voltar ao início</a>
+    <div class="admin-painel-topo">
+        <div>
+            <span class="admin-etiqueta">TFF • Área administrativa</span>
+            <h1>Jogos</h1>
+            <p>Cadastre partidas, atualize resultados e organize o calendário.</p>
+        </div>
+        <a class="admin-botao admin-acao" href="{% url 'admin_jogo_novo' %}">Adicionar jogo</a>
+    </div>
+
+    <div class="admin-registros">
+        {% for jogo in jogos %}
+            <article class="admin-registro">
+                <div class="admin-registro-dados">
+                    <h2>CNAT × {{ jogo.nome_adversario }}</h2>
+                    <p>{{ jogo.modalidade }} • {{ jogo.get_competicao_display }} {{ jogo.edicao }}</p>
+                    <p>{{ jogo.data_hora|date:'d/m/Y H:i' }} • {{ jogo.local }}</p>
+                    <p class="admin-registro-destaque">
+                        {% if jogo.status == 'finalizado' %}
+                            Finalizado: {{ jogo.placar_cnat }} × {{ jogo.placar_adversario }}
+                        {% else %}
+                            Marcado
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="admin-gestor-acoes">
+                    <a href="{% url 'admin_jogo_editar' jogo.pk %}">Editar</a>
+                    <a class="admin-excluir-link" href="{% url 'admin_jogo_excluir' jogo.pk %}">Excluir</a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="admin-vazio">Nenhum jogo cadastrado.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

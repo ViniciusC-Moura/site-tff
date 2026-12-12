@@ -1,0 +1,18 @@
+{% extends 'admin_base.html' %}
+{% block title %}Excluir produto{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_produtos' %}">← Voltar aos produtos</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Produtos</span>
+        <h1>Excluir produto</h1>
+        <p>Tem certeza de que deseja excluir <strong>{{ produto.nome }}</strong>?</p>
+        <form method="post" class="admin-confirmacao">
+            {% csrf_token %}
+            <button type="submit" class="admin-botao admin-botao-excluir">Excluir produto</button>
+            <a href="{% url 'admin_produtos' %}">Cancelar</a>
+        </form>
+    </section>
+</main>
+{% endblock %}

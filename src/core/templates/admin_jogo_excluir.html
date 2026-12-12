@@ -1,0 +1,18 @@
+{% extends 'admin_base.html' %}
+{% block title %}Excluir jogo{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_jogos' %}">← Voltar aos jogos</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Jogos</span>
+        <h1>Excluir jogo</h1>
+        <p>Tem certeza de que deseja excluir o jogo <strong>CNAT × {{ jogo.nome_adversario }}</strong> de {{ jogo.data_hora|date:'d/m/Y H:i' }}?</p>
+        <form method="post" class="admin-confirmacao">
+            {% csrf_token %}
+            <button type="submit" class="admin-botao admin-botao-excluir">Excluir jogo</button>
+            <a href="{% url 'admin_jogos' %}">Cancelar</a>
+        </form>
+    </section>
+</main>
+{% endblock %}

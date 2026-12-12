@@ -1,0 +1,37 @@
+{% extends 'admin_base.html' %}
+{% block title %}Produtos{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-painel">
+    <a class="admin-voltar" href="{% url 'admin_home' %}">← Voltar ao início</a>
+    <div class="admin-painel-topo">
+        <div>
+            <span class="admin-etiqueta">TFF • Área administrativa</span>
+            <h1>Produtos</h1>
+            <p>Cadastre e atualize os produtos exibidos na loja.</p>
+        </div>
+        <a class="admin-botao admin-acao" href="{% url 'admin_produto_novo' %}">Adicionar produto</a>
+    </div>
+
+    <div class="admin-registros">
+        {% for produto in produtos %}
+            <article class="admin-registro">
+                {% if produto.imagem %}
+                    <img class="admin-noticia-imagem" src="{{ produto.imagem.url }}" alt="Imagem de {{ produto.nome }}">
+                {% endif %}
+                <div class="admin-registro-dados">
+                    <h2>{{ produto.nome }}</h2>
+                    <p>R$ {{ produto.preco|floatformat:2 }} • {{ produto.parcelas }}x</p>
+                    <p class="admin-registro-destaque"><a href="{{ produto.link }}" target="_blank" rel="noopener">Ver link de compra</a></p>
+                </div>
+                <div class="admin-gestor-acoes">
+                    <a href="{% url 'admin_produto_editar' produto.pk %}">Editar</a>
+                    <a class="admin-excluir-link" href="{% url 'admin_produto_excluir' produto.pk %}">Excluir</a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="admin-vazio">Nenhum produto cadastrado.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

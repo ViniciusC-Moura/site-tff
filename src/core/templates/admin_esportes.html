@@ -1,0 +1,34 @@
+{% extends 'admin_base.html' %}
+{% block title %}Esportes{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-painel">
+    <a class="admin-voltar" href="{% url 'admin_home' %}">← Voltar ao início</a>
+    <div class="admin-painel-topo">
+        <div>
+            <span class="admin-etiqueta">TFF • Área administrativa</span>
+            <h1>Esportes</h1>
+            <p>Adicione, edite ou exclua as equipes exibidas no site.</p>
+        </div>
+        <a class="admin-botao admin-acao" href="{% url 'admin_esporte_novo' %}">Adicionar esporte</a>
+    </div>
+
+    <div class="admin-gestores">
+        {% for esporte in esportes %}
+            <article class="admin-gestor">
+                <img src="{{ esporte.imagem1.url }}" alt="Foto de {{ esporte.nome }}">
+                <div class="admin-gestor-dados">
+                    <h2>{{ esporte.nome }}</h2>
+                    <p>Técnico(a): {{ esporte.tecnico }}</p>
+                </div>
+                <div class="admin-gestor-acoes">
+                    <a href="{% url 'admin_esporte_editar' esporte.pk %}">Editar</a>
+                    <a class="admin-excluir-link" href="{% url 'admin_esporte_excluir' esporte.pk %}">Excluir</a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="admin-vazio">Nenhum esporte cadastrado.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

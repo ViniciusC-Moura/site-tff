@@ -1,0 +1,18 @@
+{% extends 'admin_base.html' %}
+{% block title %}Excluir notícia{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_noticias' %}">← Voltar às notícias</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Notícias</span>
+        <h1>Excluir notícia</h1>
+        <p>Tem certeza de que deseja excluir <strong>{{ noticia.titulo }}</strong>?</p>
+        <form method="post" class="admin-confirmacao">
+            {% csrf_token %}
+            <button type="submit" class="admin-botao admin-botao-excluir">Excluir notícia</button>
+            <a href="{% url 'admin_noticias' %}">Cancelar</a>
+        </form>
+    </section>
+</main>
+{% endblock %}

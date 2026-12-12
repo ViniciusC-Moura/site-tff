@@ -1,0 +1,47 @@
+{% extends 'admin_base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_eventos' %}">← Voltar aos eventos</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Eventos</span>
+        <h1>{{ titulo }}</h1>
+        <form method="post" enctype="multipart/form-data" class="admin-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="admin-erro" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}
+                {% if field.name == 'tag' %}
+                    <div class="admin-tags-cabecalho">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        <a href="{% url 'admin_tag_nova' %}" target="_blank" rel="noopener" id="admin-evento-adicionar-tag">+ Adicionar tag</a>
+                    </div>
+                {% else %}
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {% endif %}
+                {{ field }}
+                {% if field.help_text %}<p class="admin-ajuda">{{ field.help_text }}</p>{% endif %}
+                {% if field.errors %}<div class="admin-erro" role="alert">{{ field.errors }}</div>{% endif %}
+            {% endfor %}
+            <button type="submit" class="admin-botao">Salvar</button>
+        </form>
+    </section>
+</main>
+
+<dialog class="admin-dialog" id="admin-evento-tag-dialog" aria-labelledby="admin-evento-tag-titulo">
+    <h2 id="admin-evento-tag-titulo">Adicionar tag</h2>
+    <p>A nova tag ficará selecionada neste evento.</p>
+    <form method="post" action="{% url 'admin_tag_criar_inline' %}" id="admin-evento-tag-form">
+        {% csrf_token %}
+        <label for="admin-evento-nome-tag">Nome da tag</label>
+        <input type="text" name="nome" id="admin-evento-nome-tag" maxlength="100" required>
+        <p class="admin-erro" id="admin-evento-tag-erro" role="alert" hidden></p>
+        <div class="admin-dialog-acoes">
+            <button type="submit" class="admin-botao">Adicionar</button>
+            <button type="button" class="admin-dialog-cancelar" id="admin-evento-tag-cancelar">Cancelar</button>
+        </div>
+    </form>
+</dialog>
+{% load static %}
+<script src="{% static 'js/admin_evento_tag.js' %}" defer></script>
+{% endblock %}

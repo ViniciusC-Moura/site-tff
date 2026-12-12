@@ -1,0 +1,18 @@
+{% extends 'admin_base.html' %}
+{% block title %}Excluir pessoa{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_gestores' %}">← Voltar à gestão</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Gestão</span>
+        <h1>Excluir pessoa</h1>
+        <p>Tem certeza de que deseja excluir <strong>{{ gestor.nome }}</strong> da gestão?</p>
+        <form method="post" class="admin-confirmacao">
+            {% csrf_token %}
+            <button type="submit" class="admin-botao admin-botao-excluir">Excluir pessoa</button>
+            <a href="{% url 'admin_gestores' %}">Cancelar</a>
+        </form>
+    </section>
+</main>
+{% endblock %}

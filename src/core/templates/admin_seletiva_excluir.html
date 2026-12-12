@@ -1,0 +1,18 @@
+{% extends 'admin_base.html' %}
+{% block title %}Excluir seletiva{% endblock %}
+
+{% block content %}
+<main class="area-admin area-admin-formulario">
+    <a class="admin-voltar" href="{% url 'admin_seletivas' %}">← Voltar às seletivas</a>
+    <section class="admin-card admin-card-formulario">
+        <span class="admin-etiqueta">TFF • Seletivas</span>
+        <h1>Excluir seletiva</h1>
+        <p>Tem certeza de que deseja excluir a seletiva de <strong>{{ seletiva.esporte.nome }}</strong> em {{ seletiva.data|date:'d/m/Y' }}?</p>
+        <form method="post" class="admin-confirmacao">
+            {% csrf_token %}
+            <button type="submit" class="admin-botao admin-botao-excluir">Excluir seletiva</button>
+            <a href="{% url 'admin_seletivas' %}">Cancelar</a>
+        </form>
+    </section>
+</main>
+{% endblock %}
