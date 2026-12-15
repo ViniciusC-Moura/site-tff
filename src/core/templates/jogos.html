@@ -45,7 +45,6 @@
             <div class="card-jogo">
                 <div class="mod-data-comp">
                     <div>
-                        <img src="{% static 'imagens/icone_bola_futebol_16px.png' %}" alt="Ícone de bola de futebol">
                         <p>{{ jogo.get_modalidade_display|default:jogo.modalidade|upper }} • {{ jogo.data_hora|date:"d/m" }}</p>
                     </div>
                     <p>{{ jogo.competicao|upper }} {{ jogo.edicao }} - {{ jogo.fase_competicao|upper }}</p>
